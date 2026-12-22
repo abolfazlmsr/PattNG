@@ -67,6 +67,12 @@ android {
         create("playstore") {
             dimension = "distribution"
         }
+        // Stage-1 test builds: installs beside the release app, arm64 only via ABI_FILTERS.
+        create("pattest") {
+            dimension = "distribution"
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+        }
     }
 
     sourceSets {

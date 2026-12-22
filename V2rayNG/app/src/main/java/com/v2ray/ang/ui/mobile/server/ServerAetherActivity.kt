@@ -233,6 +233,12 @@ class ServerAetherActivity : BaseServerActivity() {
                 }
                 if (usesHttp2) {
                     SettingsSwitchItem(
+                        title = stringResource(R.string.aether_lab_tls_record_fragment),
+                        summary = stringResource(R.string.aether_hint_tls_record_fragment),
+                        checked = uiState.aetherTlsRecordFragment,
+                        onCheckedChange = { uiState.aetherTlsRecordFragment = it }
+                    )
+                    SettingsSwitchItem(
                         title = stringResource(R.string.aether_lab_fragment),
                         checked = uiState.aetherFragment,
                         onCheckedChange = { uiState.aetherFragment = it }
@@ -253,6 +259,12 @@ class ServerAetherActivity : BaseServerActivity() {
                     }
                 }
                 if (protocol.overMasque) {
+                    SettingsSwitchItem(
+                        title = stringResource(R.string.aether_lab_masque_no_sni),
+                        summary = stringResource(R.string.aether_hint_masque_no_sni),
+                        checked = uiState.aetherMasqueNoSni,
+                        onCheckedChange = { uiState.aetherMasqueNoSni = it }
+                    )
                     SettingsSwitchItem(
                         title = stringResource(R.string.aether_lab_ech),
                         summary = stringResource(R.string.aether_hint_ech),

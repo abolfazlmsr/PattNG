@@ -70,6 +70,8 @@ object AetherFmt : FmtBase() {
         config.aetherObfuscation = AetherObfuscation.fromString(queryParam["noize"]).type
         config.aetherIpVersion = AetherIpVersion.fromString(queryParam["ip"]).type
         config.aetherFragment = queryParam["fragment"] == "1"
+        config.aetherTlsRecordFragment = queryParam["tls_record_fragment"] == "1"
+        config.aetherMasqueNoSni = queryParam["masque_no_sni"] == "1"
         config.aetherFragmentSize = AetherRange.parse(queryParam["fragment_size"], AetherRange.FRAGMENT_SIZE)?.toString()
         config.aetherFragmentDelay = AetherRange.parse(queryParam["fragment_delay"], AetherRange.FRAGMENT_DELAY)?.toString()
         config.aetherEch = queryParam["ech"] == "1"
@@ -141,6 +143,8 @@ object AetherFmt : FmtBase() {
             // The default needs no word, and names the core would not take go nowhere.
             config.aetherMasqueSni?.let(::masqueSniOf)?.takeIf { it != AppConfig.AETHER_MASQUE_SNI }
                 ?.let { query["sni"] = it }
+            if (config.aetherTlsRecordFragment == true) query["tls_record_fragment"] = "1"
+            if (config.aetherMasqueNoSni == true) query["masque_no_sni"] = "1"
             if (config.aetherFragment == true) {
                 query["fragment"] = "1"
                 AetherRange.parse(config.aetherFragmentSize, AetherRange.FRAGMENT_SIZE)

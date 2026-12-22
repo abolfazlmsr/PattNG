@@ -646,6 +646,10 @@
     <string name="toast_profile_custom_not_fallback">\"%1$s\" is a custom configuration, and a custom configuration cannot be a fallback outbound; choose another profile</string>
     <string name="aether_keys_hint_fragment">Sends the ClientHello of the calls to the WARP API in pieces, for networks that filter the name of the API</string>
     <string name="aether_lab_fragment">Fragment ClientHello</string>
+    <string name="aether_lab_tls_record_fragment">TLS record fragmentation</string>
+    <string name="aether_hint_tls_record_fragment">Split the ClientHello across TLS records (HTTP/2)</string>
+    <string name="aether_lab_masque_no_sni">MASQUE without SNI</string>
+    <string name="aether_hint_masque_no_sni">Send no server name in MASQUE handshakes; certificate pinning stays on</string>
     <string name="aether_lab_fragment_size">Fragment size (bytes)</string>
     <string name="aether_lab_fragment_delay">Fragment delay (ms)</string>
     <string name="aether_hint_fragment_size" translatable="false">8-16</string>

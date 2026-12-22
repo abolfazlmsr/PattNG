@@ -438,13 +438,16 @@ object AetherCoreManager {
 
                 // The server name the MASQUE handshakes put in their ClientHello, on either carrier and both hops, the
                 // default named as well, so that the command shows what is sent; the HTTP host stays the core's.
-                if (protocol.overMasque) {
+                if (protocol.overMasque && profile.aetherMasqueNoSni == true) {
+                    add("--masque-no-sni")
+                } else if (protocol.overMasque) {
                     addAll(listOf("--masque-sni", settingValue(profile.aetherMasqueSni) ?: AppConfig.AETHER_MASQUE_SNI))
                 }
                 if (protocol.overMasque && transport == AetherTransport.HTTP2) {
                     add("--h2")
                     // The ClientHello of the MASQUE handshake, and of the calls to the WARP API the core makes for a
                     // key it does not have; without the flag the core sends both whole.
+                    if (profile.aetherTlsRecordFragment == true) add("--tls-record-fragment")
                     if (profile.aetherFragment == true) {
                         add("--fragment")
                         AetherRange.parse(profile.aetherFragmentSize, AetherRange.FRAGMENT_SIZE)

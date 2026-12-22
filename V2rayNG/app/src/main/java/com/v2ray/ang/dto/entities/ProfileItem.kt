@@ -141,6 +141,10 @@ data class ProfileItem(
     var aetherFragment: Boolean? = null,
     var aetherFragmentSize: String? = null,
     var aetherFragmentDelay: String? = null,
+    /** TLS record fragmentation of the MASQUE HTTP/2 ClientHello; null means off. */
+    var aetherTlsRecordFragment: Boolean? = null,
+    /** Omit SNI from MASQUE handshakes (pinning kept); null means off. */
+    var aetherMasqueNoSni: Boolean? = null,
 
     /** Whether the MASQUE handshake hides its server name with Encrypted Client Hello; null means it does not. */
     var aetherEch: Boolean? = null,
