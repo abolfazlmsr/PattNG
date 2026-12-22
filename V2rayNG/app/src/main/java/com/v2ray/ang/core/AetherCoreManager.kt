@@ -458,10 +458,14 @@ object AetherCoreManager {
                 }
                 // Encrypted Client Hello hides the server name of the MASQUE handshake, on either carrier and both hops,
                 // with the key of the HTTPS record of the ECH domain, asked of the ECH resolver.
-                if (protocol.overMasque && profile.aetherEch == true) {
+                if (protocol.overMasque && profile.aetherRotate == true) {
+                    add("--rotate")
+                }
+                if (protocol.overMasque && (profile.aetherEch == true || profile.aetherBundledEch == true)) {
                     addAll(listOf("--ech", "auto"))
                     addAll(listOf("--ech-dns", settingValue(profile.aetherEchDns) ?: AppConfig.AETHER_ECH_DNS))
                     addAll(listOf("--ech-domain", settingValue(profile.aetherEchDomain) ?: AppConfig.AETHER_ECH_DOMAIN))
+                    if (profile.aetherBundledEch == true) add("--bundled-ech")
                 }
                 // The ClientHello of the MASQUE handshakes, and of the WARP API calls and the ECH key lookup the core makes:
                 // over HTTP/3, which carries TLS 1.3 alone, all of it shows but its TLS 1.2 suites and the extensions only

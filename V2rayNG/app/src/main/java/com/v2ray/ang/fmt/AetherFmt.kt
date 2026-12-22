@@ -72,6 +72,8 @@ object AetherFmt : FmtBase() {
         config.aetherFragment = queryParam["fragment"] == "1"
         config.aetherTlsRecordFragment = queryParam["tls_record_fragment"] == "1"
         config.aetherMasqueNoSni = queryParam["masque_no_sni"] == "1"
+        config.aetherRotate = queryParam["rotate"] == "1"
+        config.aetherBundledEch = queryParam["bundled_ech"] == "1"
         config.aetherFragmentSize = AetherRange.parse(queryParam["fragment_size"], AetherRange.FRAGMENT_SIZE)?.toString()
         config.aetherFragmentDelay = AetherRange.parse(queryParam["fragment_delay"], AetherRange.FRAGMENT_DELAY)?.toString()
         config.aetherEch = queryParam["ech"] == "1"
@@ -145,6 +147,8 @@ object AetherFmt : FmtBase() {
                 ?.let { query["sni"] = it }
             if (config.aetherTlsRecordFragment == true) query["tls_record_fragment"] = "1"
             if (config.aetherMasqueNoSni == true) query["masque_no_sni"] = "1"
+            if (config.aetherRotate == true) query["rotate"] = "1"
+            if (config.aetherBundledEch == true) query["bundled_ech"] = "1"
             if (config.aetherFragment == true) {
                 query["fragment"] = "1"
                 AetherRange.parse(config.aetherFragmentSize, AetherRange.FRAGMENT_SIZE)

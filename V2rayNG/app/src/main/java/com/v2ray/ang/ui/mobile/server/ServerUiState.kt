@@ -121,6 +121,8 @@ class ServerUiState(
     aetherFragmentDelay: String = "",
     aetherTlsRecordFragment: Boolean = false,
     aetherMasqueNoSni: Boolean = false,
+    aetherRotate: Boolean = false,
+    aetherBundledEch: Boolean = false,
     aetherEch: Boolean = false,
     aetherEchDns: String = AETHER_ECH_DNS,
     aetherEchDomain: String = AETHER_ECH_DOMAIN,
@@ -225,6 +227,8 @@ class ServerUiState(
     var aetherFragmentDelay by mutableStateOf(aetherFragmentDelay)
     var aetherTlsRecordFragment by mutableStateOf(aetherTlsRecordFragment)
     var aetherMasqueNoSni by mutableStateOf(aetherMasqueNoSni)
+    var aetherRotate by mutableStateOf(aetherRotate)
+    var aetherBundledEch by mutableStateOf(aetherBundledEch)
     var aetherEch by mutableStateOf(aetherEch)
     var aetherEchDns by mutableStateOf(aetherEchDns)
     var aetherEchDomain by mutableStateOf(aetherEchDomain)
@@ -446,6 +450,8 @@ class ServerUiState(
             aetherFragmentDelay = if (isAether) aetherFragmentDelay.nullIfBlank() else null,
             aetherTlsRecordFragment = if (isAether) aetherTlsRecordFragment else null,
             aetherMasqueNoSni = if (isAether) aetherMasqueNoSni else null,
+            aetherRotate = if (isAether) aetherRotate else null,
+            aetherBundledEch = if (isAether) aetherBundledEch else null,
             aetherEch = if (isAether) aetherEch else null,
             // Kept while ECH is off as well, as the WARP keys page keeps its own.
             aetherEchDns = if (isAether) aetherEchDns.nullIfBlank() else null,
@@ -587,6 +593,8 @@ class ServerUiState(
                 aetherFragment = initialConfig.aetherFragment ?: false,
                 aetherTlsRecordFragment = initialConfig.aetherTlsRecordFragment ?: false,
                 aetherMasqueNoSni = initialConfig.aetherMasqueNoSni ?: false,
+                aetherRotate = initialConfig.aetherRotate ?: false,
+                aetherBundledEch = initialConfig.aetherBundledEch ?: false,
                 aetherFragmentSize = initialConfig.aetherFragmentSize ?: "",
                 aetherFragmentDelay = initialConfig.aetherFragmentDelay ?: "",
                 aetherEch = initialConfig.aetherEch == true,

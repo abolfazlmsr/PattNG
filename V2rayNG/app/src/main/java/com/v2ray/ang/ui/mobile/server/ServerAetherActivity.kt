@@ -223,10 +223,13 @@ class ServerAetherActivity : BaseServerActivity() {
                     )
                     // The server name the MASQUE handshakes put in their ClientHello, on either carrier and both hops,
                     // or a list a scan picks from; the HTTP host of the CONNECT request stays the core's.
+                    // Greyed out while MASQUE without SNI is on: no name is sent then,
+                    // and the value here is only kept for when the switch goes off.
                     FormTextField(
                         stringResource(R.string.aether_lab_masque_sni),
                         uiState.aetherMasqueSni,
                         { uiState.aetherMasqueSni = it },
+                        enabled = !uiState.aetherMasqueNoSni,
                         keyboardType = KeyboardType.Uri,
                         supportingText = stringResource(R.string.aether_hint_masque_sni)
                     )
@@ -264,6 +267,18 @@ class ServerAetherActivity : BaseServerActivity() {
                         summary = stringResource(R.string.aether_hint_masque_no_sni),
                         checked = uiState.aetherMasqueNoSni,
                         onCheckedChange = { uiState.aetherMasqueNoSni = it }
+                    )
+                    SettingsSwitchItem(
+                        title = stringResource(R.string.aether_lab_rotate),
+                        summary = stringResource(R.string.aether_hint_rotate),
+                        checked = uiState.aetherRotate,
+                        onCheckedChange = { uiState.aetherRotate = it }
+                    )
+                    SettingsSwitchItem(
+                        title = stringResource(R.string.aether_lab_bundled_ech),
+                        summary = stringResource(R.string.aether_hint_bundled_ech),
+                        checked = uiState.aetherBundledEch,
+                        onCheckedChange = { uiState.aetherBundledEch = it }
                     )
                     SettingsSwitchItem(
                         title = stringResource(R.string.aether_lab_ech),

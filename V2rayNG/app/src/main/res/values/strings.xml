@@ -650,6 +650,10 @@
     <string name="aether_hint_tls_record_fragment">Split the ClientHello across TLS records (HTTP/2)</string>
     <string name="aether_lab_masque_no_sni">MASQUE without SNI</string>
     <string name="aether_hint_masque_no_sni">Send no server name in MASQUE handshakes; certificate pinning stays on</string>
+    <string name="aether_lab_rotate">Rotate connection before stall</string>
+    <string name="aether_hint_rotate">Prepare a fresh MASQUE connection before the current one stalls and switch without dropping the tunnel</string>
+    <string name="aether_lab_bundled_ech">Bundled ECH config</string>
+    <string name="aether_hint_bundled_ech">Use the ECH key carried in the app when fetching it is blocked; a reachable lookup still refreshes it</string>
     <string name="aether_lab_fragment_size">Fragment size (bytes)</string>
     <string name="aether_lab_fragment_delay">Fragment delay (ms)</string>
     <string name="aether_hint_fragment_size" translatable="false">8-16</string>

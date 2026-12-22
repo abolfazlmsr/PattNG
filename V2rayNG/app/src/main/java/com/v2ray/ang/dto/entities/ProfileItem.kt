@@ -145,6 +145,10 @@ data class ProfileItem(
     var aetherTlsRecordFragment: Boolean? = null,
     /** Omit SNI from MASQUE handshakes (pinning kept); null means off. */
     var aetherMasqueNoSni: Boolean? = null,
+    /** Rotate the MASQUE connection before it stalls; null means off. */
+    var aetherRotate: Boolean? = null,
+    /** Bundled ECH config fallback when the lookup is blocked; null means off. */
+    var aetherBundledEch: Boolean? = null,
 
     /** Whether the MASQUE handshake hides its server name with Encrypted Client Hello; null means it does not. */
     var aetherEch: Boolean? = null,
