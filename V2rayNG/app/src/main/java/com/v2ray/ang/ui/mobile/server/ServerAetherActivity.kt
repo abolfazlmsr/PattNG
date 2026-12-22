@@ -128,6 +128,7 @@ class ServerAetherActivity : BaseServerActivity() {
         val exitNodes by aetherViewModel.exitNodes.collectAsStateWithLifecycle()
         // Folded away unless one of its settings holds a value, so a profile that set one shows it at once.
         var showOther by rememberSaveable { mutableStateOf(uiState.hasOtherAetherSettings) }
+        var showAdditional by rememberSaveable { mutableStateOf(uiState.hasAdditionalAetherSettings) }
         val isScanning = scanState == AetherScanState.Scanning
         val isBusy = isScanning
         // What Psiphon has learned is shared by every Aether profile, so a live session on any of them keeps it.
@@ -631,6 +632,198 @@ class ServerAetherActivity : BaseServerActivity() {
                     )
                 }
                 CommonTargetStrategyField(uiState)
+            }
+            CollapsiblePreferenceGroupHeader(
+                title = stringResource(R.string.aether_lab_additional_methods),
+                expanded = showAdditional,
+                onExpandedChange = { showAdditional = it }
+            )
+            if (showAdditional) {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_bond),
+                    checked = uiState.aetherBond,
+                    onCheckedChange = { uiState.aetherBond = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_endpoint_scoring),
+                    checked = uiState.aetherEndpointScoring,
+                    onCheckedChange = { uiState.aetherEndpointScoring = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_fallback_layers),
+                    checked = uiState.aetherFallbackLayers,
+                    onCheckedChange = { uiState.aetherFallbackLayers = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_mtu_detect),
+                    checked = uiState.aetherMtuDetect,
+                    onCheckedChange = { uiState.aetherMtuDetect = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_loss_inspect),
+                    checked = uiState.aetherLossInspect,
+                    onCheckedChange = { uiState.aetherLossInspect = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_connection_migration),
+                    checked = uiState.aetherConnectionMigration,
+                    onCheckedChange = { uiState.aetherConnectionMigration = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_event_mode_h2_first),
+                    checked = uiState.aetherEventModeH2First,
+                    onCheckedChange = { uiState.aetherEventModeH2First = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_retry_discipline),
+                    checked = uiState.aetherRetryDiscipline,
+                    onCheckedChange = { uiState.aetherRetryDiscipline = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_network_profile_memory),
+                    checked = uiState.aetherNetworkProfileMemory,
+                    onCheckedChange = { uiState.aetherNetworkProfileMemory = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_shutdown_bootstrap),
+                    checked = uiState.aetherShutdownBootstrap,
+                    onCheckedChange = { uiState.aetherShutdownBootstrap = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_quic_initial_fragment),
+                    checked = uiState.aetherQuicInitialFragment,
+                    onCheckedChange = { uiState.aetherQuicInitialFragment = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_pq_first_message),
+                    checked = uiState.aetherPqFirstMessage,
+                    onCheckedChange = { uiState.aetherPqFirstMessage = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_varied_prepackets),
+                    checked = uiState.aetherVariedPrepackets,
+                    onCheckedChange = { uiState.aetherVariedPrepackets = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_sni_case_variation),
+                    checked = uiState.aetherSniCaseVariation,
+                    onCheckedChange = { uiState.aetherSniCaseVariation = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_ttl_decoy),
+                    checked = uiState.aetherTtlDecoy,
+                    onCheckedChange = { uiState.aetherTtlDecoy = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_tls_record_version),
+                    checked = uiState.aetherTlsRecordVersion,
+                    onCheckedChange = { uiState.aetherTlsRecordVersion = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_browser_shaping),
+                    checked = uiState.aetherBrowserShaping,
+                    onCheckedChange = { uiState.aetherBrowserShaping = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_endpoint_diversity),
+                    checked = uiState.aetherEndpointDiversity,
+                    onCheckedChange = { uiState.aetherEndpointDiversity = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_quic_v2_real),
+                    checked = uiState.aetherQuicV2Real,
+                    onCheckedChange = { uiState.aetherQuicV2Real = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_h1_masque),
+                    checked = uiState.aetherH1Masque,
+                    onCheckedChange = { uiState.aetherH1Masque = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_l4_connect),
+                    checked = uiState.aetherL4Connect,
+                    onCheckedChange = { uiState.aetherL4Connect = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_cover_sni_pool),
+                    checked = uiState.aetherCoverSniPool,
+                    onCheckedChange = { uiState.aetherCoverSniPool = it }
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_turn_pool),
+                    uiState.aetherTurnPool,
+                    { uiState.aetherTurnPool = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_nat64_path),
+                    checked = uiState.aetherNat64Path,
+                    onCheckedChange = { uiState.aetherNat64Path = it }
+                )
+                AetherDropdownField(
+                    label = R.string.aether_lab_encrypted_dns,
+                    value = uiState.aetherEncryptedDns,
+                    entries = R.array.aether_encrypted_dns_entries,
+                    values = R.array.aether_encrypted_dns_values,
+                    onValueChange = { uiState.aetherEncryptedDns = it }
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_worker_relay),
+                    uiState.aetherWorkerRelay,
+                    { uiState.aetherWorkerRelay = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_opera_relay),
+                    checked = uiState.aetherOperaRelay,
+                    onCheckedChange = { uiState.aetherOperaRelay = it }
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_volunteer_mesh),
+                    uiState.aetherVolunteerMesh,
+                    { uiState.aetherVolunteerMesh = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_conjure),
+                    checked = uiState.aetherConjure,
+                    onCheckedChange = { uiState.aetherConjure = it }
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_zero_trust_team),
+                    uiState.aetherTeam,
+                    { uiState.aetherTeam = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_zero_trust_access_id),
+                    uiState.aetherAccessId,
+                    { uiState.aetherAccessId = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_zero_trust_access_secret),
+                    uiState.aetherAccessSecret,
+                    { uiState.aetherAccessSecret = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_zero_trust_access_email),
+                    uiState.aetherAccessEmail,
+                    { uiState.aetherAccessEmail = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                FormTextField(
+                    stringResource(R.string.aether_lab_zero_trust_access_token),
+                    uiState.aetherAccessToken,
+                    { uiState.aetherAccessToken = it },
+                    placeholder = stringResource(R.string.aether_hint_additional_text)
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.aether_lab_zero_trust_gateway),
+                    checked = uiState.aetherGateway,
+                    onCheckedChange = { uiState.aetherGateway = it }
+                )
             }
             // After every setting it runs on, the DNS and the exit rule of Other settings included.
             if (warpUsed) {

@@ -74,6 +74,39 @@ object AetherFmt : FmtBase() {
         config.aetherMasqueNoSni = queryParam["masque_no_sni"] == "1"
         config.aetherRotate = queryParam["rotate"] == "1"
         config.aetherBundledEch = queryParam["bundled_ech"] == "1"
+        config.aetherBond = queryParam["bond"] == "1"
+        config.aetherEndpointScoring = queryParam["endpoint_scoring"] == "1"
+        config.aetherFallbackLayers = queryParam["fallback_layers"] == "1"
+        config.aetherMtuDetect = queryParam["mtu_detect"] == "1"
+        config.aetherLossInspect = queryParam["loss_inspect"] == "1"
+        config.aetherConnectionMigration = queryParam["connection_migration"] == "1"
+        config.aetherEventModeH2First = queryParam["event_mode_h2_first"] == "1"
+        config.aetherRetryDiscipline = queryParam["retry_discipline"] == "1"
+        config.aetherNetworkProfileMemory = queryParam["network_profile_memory"] == "1"
+        config.aetherShutdownBootstrap = queryParam["shutdown_bootstrap"] == "1"
+        config.aetherQuicInitialFragment = queryParam["quic_initial_fragment"] == "1"
+        config.aetherPqFirstMessage = queryParam["pq_first_message"] == "1"
+        config.aetherVariedPrepackets = queryParam["varied_prepackets"] == "1"
+        config.aetherSniCaseVariation = queryParam["sni_case_variation"] == "1"
+        config.aetherTtlDecoy = queryParam["ttl_decoy"] == "1"
+        config.aetherTlsRecordVersion = queryParam["tls_record_version"] == "1"
+        config.aetherBrowserShaping = queryParam["browser_shaping"] == "1"
+        config.aetherEndpointDiversity = queryParam["endpoint_diversity"] == "1"
+        config.aetherQuicV2Real = queryParam["quic_v2_real"] == "1"
+        config.aetherH1Masque = queryParam["h1_masque"] == "1"
+        config.aetherL4Connect = queryParam["l4_connect"] == "1"
+        config.aetherCoverSniPool = queryParam["cover_sni_pool"] == "1"
+        config.aetherTurnPool = queryParam["turn_pool"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherNat64Path = queryParam["nat64_path"] == "1"
+        config.aetherEncryptedDns = queryParam["encrypted_dns"]?.takeIf { it in listOf("doq", "doh3", "doh-nosni") }
+        config.aetherWorkerRelay = queryParam["worker_relay"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherOperaRelay = queryParam["opera_relay"] == "1"
+        config.aetherVolunteerMesh = queryParam["volunteer_mesh"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherConjure = queryParam["conjure"] == "1"
+        config.aetherTeam = queryParam["team"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherAccessId = queryParam["access_id"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherAccessEmail = queryParam["access_email"]?.trim()?.takeIf { it.isNotEmpty() }
+        config.aetherGateway = queryParam["gateway"] == "1"
         config.aetherFragmentSize = AetherRange.parse(queryParam["fragment_size"], AetherRange.FRAGMENT_SIZE)?.toString()
         config.aetherFragmentDelay = AetherRange.parse(queryParam["fragment_delay"], AetherRange.FRAGMENT_DELAY)?.toString()
         config.aetherEch = queryParam["ech"] == "1"
@@ -175,6 +208,39 @@ object AetherFmt : FmtBase() {
         // Only where the core takes it, as the core is given it.
         val handshakeVia = AetherCoreManager.handshakeViaOf(config)
         handshakeVia?.let { query["handshake_via"] = it }
+        if (config.aetherBond == true) query["bond"] = "1"
+        if (config.aetherEndpointScoring == true) query["endpoint_scoring"] = "1"
+        if (config.aetherFallbackLayers == true) query["fallback_layers"] = "1"
+        if (config.aetherMtuDetect == true) query["mtu_detect"] = "1"
+        if (config.aetherLossInspect == true) query["loss_inspect"] = "1"
+        if (config.aetherConnectionMigration == true) query["connection_migration"] = "1"
+        if (config.aetherEventModeH2First == true) query["event_mode_h2_first"] = "1"
+        if (config.aetherRetryDiscipline == true) query["retry_discipline"] = "1"
+        if (config.aetherNetworkProfileMemory == true) query["network_profile_memory"] = "1"
+        if (config.aetherShutdownBootstrap == true) query["shutdown_bootstrap"] = "1"
+        if (config.aetherQuicInitialFragment == true) query["quic_initial_fragment"] = "1"
+        if (config.aetherPqFirstMessage == true) query["pq_first_message"] = "1"
+        if (config.aetherVariedPrepackets == true) query["varied_prepackets"] = "1"
+        if (config.aetherSniCaseVariation == true) query["sni_case_variation"] = "1"
+        if (config.aetherTtlDecoy == true) query["ttl_decoy"] = "1"
+        if (config.aetherTlsRecordVersion == true) query["tls_record_version"] = "1"
+        if (config.aetherBrowserShaping == true) query["browser_shaping"] = "1"
+        if (config.aetherEndpointDiversity == true) query["endpoint_diversity"] = "1"
+        if (config.aetherQuicV2Real == true) query["quic_v2_real"] = "1"
+        if (config.aetherH1Masque == true) query["h1_masque"] = "1"
+        if (config.aetherL4Connect == true) query["l4_connect"] = "1"
+        if (config.aetherCoverSniPool == true) query["cover_sni_pool"] = "1"
+        config.aetherTurnPool?.takeIf { it.isNotBlank() }?.let { query["turn_pool"] = it }
+        if (config.aetherNat64Path == true) query["nat64_path"] = "1"
+        config.aetherEncryptedDns?.takeIf { it in listOf("doq", "doh3", "doh-nosni") }?.let { query["encrypted_dns"] = it }
+        config.aetherWorkerRelay?.takeIf { it.isNotBlank() }?.let { query["worker_relay"] = it }
+        if (config.aetherOperaRelay == true) query["opera_relay"] = "1"
+        config.aetherVolunteerMesh?.takeIf { it.isNotBlank() }?.let { query["volunteer_mesh"] = it }
+        if (config.aetherConjure == true) query["conjure"] = "1"
+        config.aetherTeam?.takeIf { it.isNotBlank() }?.let { query["team"] = it }
+        config.aetherAccessId?.takeIf { it.isNotBlank() }?.let { query["access_id"] = it }
+        config.aetherAccessEmail?.takeIf { it.isNotBlank() }?.let { query["access_email"] = it }
+        if (config.aetherGateway == true) query["gateway"] = "1"
         if (protocol.twoHops) {
             AetherEndpoint.parse(config.aetherWiwOuter)?.let { query["outer"] = it.toString() }
             AetherEndpoint.parse(config.aetherWiwInner)?.let { query["inner"] = it.toString() }

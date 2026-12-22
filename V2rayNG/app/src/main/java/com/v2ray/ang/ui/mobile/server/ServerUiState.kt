@@ -123,6 +123,41 @@ class ServerUiState(
     aetherMasqueNoSni: Boolean = false,
     aetherRotate: Boolean = false,
     aetherBundledEch: Boolean = false,
+    aetherBond: Boolean = false,
+    aetherEndpointScoring: Boolean = false,
+    aetherFallbackLayers: Boolean = false,
+    aetherMtuDetect: Boolean = false,
+    aetherLossInspect: Boolean = false,
+    aetherConnectionMigration: Boolean = false,
+    aetherEventModeH2First: Boolean = false,
+    aetherRetryDiscipline: Boolean = false,
+    aetherNetworkProfileMemory: Boolean = false,
+    aetherShutdownBootstrap: Boolean = false,
+    aetherQuicInitialFragment: Boolean = false,
+    aetherPqFirstMessage: Boolean = false,
+    aetherVariedPrepackets: Boolean = false,
+    aetherSniCaseVariation: Boolean = false,
+    aetherTtlDecoy: Boolean = false,
+    aetherTlsRecordVersion: Boolean = false,
+    aetherBrowserShaping: Boolean = false,
+    aetherEndpointDiversity: Boolean = false,
+    aetherQuicV2Real: Boolean = false,
+    aetherH1Masque: Boolean = false,
+    aetherL4Connect: Boolean = false,
+    aetherCoverSniPool: Boolean = false,
+    aetherTurnPool: String = "",
+    aetherNat64Path: Boolean = false,
+    aetherEncryptedDns: String = "off",
+    aetherWorkerRelay: String = "",
+    aetherOperaRelay: Boolean = false,
+    aetherVolunteerMesh: String = "",
+    aetherConjure: Boolean = false,
+    aetherTeam: String = "",
+    aetherAccessId: String = "",
+    aetherAccessSecret: String = "",
+    aetherAccessEmail: String = "",
+    aetherAccessToken: String = "",
+    aetherGateway: Boolean = false,
     aetherEch: Boolean = false,
     aetherEchDns: String = AETHER_ECH_DNS,
     aetherEchDomain: String = AETHER_ECH_DOMAIN,
@@ -229,6 +264,41 @@ class ServerUiState(
     var aetherMasqueNoSni by mutableStateOf(aetherMasqueNoSni)
     var aetherRotate by mutableStateOf(aetherRotate)
     var aetherBundledEch by mutableStateOf(aetherBundledEch)
+    var aetherBond by mutableStateOf(aetherBond)
+    var aetherEndpointScoring by mutableStateOf(aetherEndpointScoring)
+    var aetherFallbackLayers by mutableStateOf(aetherFallbackLayers)
+    var aetherMtuDetect by mutableStateOf(aetherMtuDetect)
+    var aetherLossInspect by mutableStateOf(aetherLossInspect)
+    var aetherConnectionMigration by mutableStateOf(aetherConnectionMigration)
+    var aetherEventModeH2First by mutableStateOf(aetherEventModeH2First)
+    var aetherRetryDiscipline by mutableStateOf(aetherRetryDiscipline)
+    var aetherNetworkProfileMemory by mutableStateOf(aetherNetworkProfileMemory)
+    var aetherShutdownBootstrap by mutableStateOf(aetherShutdownBootstrap)
+    var aetherQuicInitialFragment by mutableStateOf(aetherQuicInitialFragment)
+    var aetherPqFirstMessage by mutableStateOf(aetherPqFirstMessage)
+    var aetherVariedPrepackets by mutableStateOf(aetherVariedPrepackets)
+    var aetherSniCaseVariation by mutableStateOf(aetherSniCaseVariation)
+    var aetherTtlDecoy by mutableStateOf(aetherTtlDecoy)
+    var aetherTlsRecordVersion by mutableStateOf(aetherTlsRecordVersion)
+    var aetherBrowserShaping by mutableStateOf(aetherBrowserShaping)
+    var aetherEndpointDiversity by mutableStateOf(aetherEndpointDiversity)
+    var aetherQuicV2Real by mutableStateOf(aetherQuicV2Real)
+    var aetherH1Masque by mutableStateOf(aetherH1Masque)
+    var aetherL4Connect by mutableStateOf(aetherL4Connect)
+    var aetherCoverSniPool by mutableStateOf(aetherCoverSniPool)
+    var aetherTurnPool by mutableStateOf(aetherTurnPool)
+    var aetherNat64Path by mutableStateOf(aetherNat64Path)
+    var aetherEncryptedDns by mutableStateOf(aetherEncryptedDns)
+    var aetherWorkerRelay by mutableStateOf(aetherWorkerRelay)
+    var aetherOperaRelay by mutableStateOf(aetherOperaRelay)
+    var aetherVolunteerMesh by mutableStateOf(aetherVolunteerMesh)
+    var aetherConjure by mutableStateOf(aetherConjure)
+    var aetherTeam by mutableStateOf(aetherTeam)
+    var aetherAccessId by mutableStateOf(aetherAccessId)
+    var aetherAccessSecret by mutableStateOf(aetherAccessSecret)
+    var aetherAccessEmail by mutableStateOf(aetherAccessEmail)
+    var aetherAccessToken by mutableStateOf(aetherAccessToken)
+    var aetherGateway by mutableStateOf(aetherGateway)
     var aetherEch by mutableStateOf(aetherEch)
     var aetherEchDns by mutableStateOf(aetherEchDns)
     var aetherEchDomain by mutableStateOf(aetherEchDomain)
@@ -270,6 +340,44 @@ class ServerUiState(
             aetherExitLoc.isNotBlank() ||
             TcpUserTimeoutRule.parse(tcpUserTimeout) != null ||
             (targetStrategy.isNotBlank() && targetStrategy != defaultTargetStrategy)
+
+    /** Whether an additional connection method is set, so that its folded section opens by itself. */
+    val hasAdditionalAetherSettings: Boolean
+        get() = aetherBond ||
+            aetherEndpointScoring ||
+            aetherFallbackLayers ||
+            aetherMtuDetect ||
+            aetherLossInspect ||
+            aetherConnectionMigration ||
+            aetherEventModeH2First ||
+            aetherRetryDiscipline ||
+            aetherNetworkProfileMemory ||
+            aetherShutdownBootstrap ||
+            aetherQuicInitialFragment ||
+            aetherPqFirstMessage ||
+            aetherVariedPrepackets ||
+            aetherSniCaseVariation ||
+            aetherTtlDecoy ||
+            aetherTlsRecordVersion ||
+            aetherBrowserShaping ||
+            aetherEndpointDiversity ||
+            aetherQuicV2Real ||
+            aetherH1Masque ||
+            aetherL4Connect ||
+            aetherCoverSniPool ||
+            aetherTurnPool.isNotBlank() ||
+            aetherNat64Path ||
+            aetherEncryptedDns != "off" ||
+            aetherWorkerRelay.isNotBlank() ||
+            aetherOperaRelay ||
+            aetherVolunteerMesh.isNotBlank() ||
+            aetherConjure ||
+            aetherTeam.isNotBlank() ||
+            aetherAccessId.isNotBlank() ||
+            aetherAccessSecret.isNotBlank() ||
+            aetherAccessEmail.isNotBlank() ||
+            aetherAccessToken.isNotBlank() ||
+            aetherGateway
 
     /**
      * PattNG: whether the outbound of the profile, as the screen sets it up now, connects over TCP, see
@@ -452,6 +560,41 @@ class ServerUiState(
             aetherMasqueNoSni = if (isAether) aetherMasqueNoSni else null,
             aetherRotate = if (isAether) aetherRotate else null,
             aetherBundledEch = if (isAether) aetherBundledEch else null,
+            aetherBond = if (isAether) aetherBond else null,
+            aetherEndpointScoring = if (isAether) aetherEndpointScoring else null,
+            aetherFallbackLayers = if (isAether) aetherFallbackLayers else null,
+            aetherMtuDetect = if (isAether) aetherMtuDetect else null,
+            aetherLossInspect = if (isAether) aetherLossInspect else null,
+            aetherConnectionMigration = if (isAether) aetherConnectionMigration else null,
+            aetherEventModeH2First = if (isAether) aetherEventModeH2First else null,
+            aetherRetryDiscipline = if (isAether) aetherRetryDiscipline else null,
+            aetherNetworkProfileMemory = if (isAether) aetherNetworkProfileMemory else null,
+            aetherShutdownBootstrap = if (isAether) aetherShutdownBootstrap else null,
+            aetherQuicInitialFragment = if (isAether) aetherQuicInitialFragment else null,
+            aetherPqFirstMessage = if (isAether) aetherPqFirstMessage else null,
+            aetherVariedPrepackets = if (isAether) aetherVariedPrepackets else null,
+            aetherSniCaseVariation = if (isAether) aetherSniCaseVariation else null,
+            aetherTtlDecoy = if (isAether) aetherTtlDecoy else null,
+            aetherTlsRecordVersion = if (isAether) aetherTlsRecordVersion else null,
+            aetherBrowserShaping = if (isAether) aetherBrowserShaping else null,
+            aetherEndpointDiversity = if (isAether) aetherEndpointDiversity else null,
+            aetherQuicV2Real = if (isAether) aetherQuicV2Real else null,
+            aetherH1Masque = if (isAether) aetherH1Masque else null,
+            aetherL4Connect = if (isAether) aetherL4Connect else null,
+            aetherCoverSniPool = if (isAether) aetherCoverSniPool else null,
+            aetherTurnPool = if (isAether) aetherTurnPool.nullIfBlank() else null,
+            aetherNat64Path = if (isAether) aetherNat64Path else null,
+            aetherEncryptedDns = if (isAether) aetherEncryptedDns.takeUnless { it == "off" } else null,
+            aetherWorkerRelay = if (isAether) aetherWorkerRelay.nullIfBlank() else null,
+            aetherOperaRelay = if (isAether) aetherOperaRelay else null,
+            aetherVolunteerMesh = if (isAether) aetherVolunteerMesh.nullIfBlank() else null,
+            aetherConjure = if (isAether) aetherConjure else null,
+            aetherTeam = if (isAether) aetherTeam.nullIfBlank() else null,
+            aetherAccessId = if (isAether) aetherAccessId.nullIfBlank() else null,
+            aetherAccessSecret = if (isAether) aetherAccessSecret.nullIfBlank() else null,
+            aetherAccessEmail = if (isAether) aetherAccessEmail.nullIfBlank() else null,
+            aetherAccessToken = if (isAether) aetherAccessToken.nullIfBlank() else null,
+            aetherGateway = if (isAether) aetherGateway else null,
             aetherEch = if (isAether) aetherEch else null,
             // Kept while ECH is off as well, as the WARP keys page keeps its own.
             aetherEchDns = if (isAether) aetherEchDns.nullIfBlank() else null,
@@ -595,6 +738,41 @@ class ServerUiState(
                 aetherMasqueNoSni = initialConfig.aetherMasqueNoSni ?: false,
                 aetherRotate = initialConfig.aetherRotate ?: false,
                 aetherBundledEch = initialConfig.aetherBundledEch ?: false,
+                aetherBond = initialConfig.aetherBond ?: false,
+                aetherEndpointScoring = initialConfig.aetherEndpointScoring ?: false,
+                aetherFallbackLayers = initialConfig.aetherFallbackLayers ?: false,
+                aetherMtuDetect = initialConfig.aetherMtuDetect ?: false,
+                aetherLossInspect = initialConfig.aetherLossInspect ?: false,
+                aetherConnectionMigration = initialConfig.aetherConnectionMigration ?: false,
+                aetherEventModeH2First = initialConfig.aetherEventModeH2First ?: false,
+                aetherRetryDiscipline = initialConfig.aetherRetryDiscipline ?: false,
+                aetherNetworkProfileMemory = initialConfig.aetherNetworkProfileMemory ?: false,
+                aetherShutdownBootstrap = initialConfig.aetherShutdownBootstrap ?: false,
+                aetherQuicInitialFragment = initialConfig.aetherQuicInitialFragment ?: false,
+                aetherPqFirstMessage = initialConfig.aetherPqFirstMessage ?: false,
+                aetherVariedPrepackets = initialConfig.aetherVariedPrepackets ?: false,
+                aetherSniCaseVariation = initialConfig.aetherSniCaseVariation ?: false,
+                aetherTtlDecoy = initialConfig.aetherTtlDecoy ?: false,
+                aetherTlsRecordVersion = initialConfig.aetherTlsRecordVersion ?: false,
+                aetherBrowserShaping = initialConfig.aetherBrowserShaping ?: false,
+                aetherEndpointDiversity = initialConfig.aetherEndpointDiversity ?: false,
+                aetherQuicV2Real = initialConfig.aetherQuicV2Real ?: false,
+                aetherH1Masque = initialConfig.aetherH1Masque ?: false,
+                aetherL4Connect = initialConfig.aetherL4Connect ?: false,
+                aetherCoverSniPool = initialConfig.aetherCoverSniPool ?: false,
+                aetherTurnPool = initialConfig.aetherTurnPool ?: "",
+                aetherNat64Path = initialConfig.aetherNat64Path ?: false,
+                aetherEncryptedDns = initialConfig.aetherEncryptedDns?.takeIf { it in listOf("doq", "doh3", "doh-nosni") } ?: "off",
+                aetherWorkerRelay = initialConfig.aetherWorkerRelay ?: "",
+                aetherOperaRelay = initialConfig.aetherOperaRelay ?: false,
+                aetherVolunteerMesh = initialConfig.aetherVolunteerMesh ?: "",
+                aetherConjure = initialConfig.aetherConjure ?: false,
+                aetherTeam = initialConfig.aetherTeam ?: "",
+                aetherAccessId = initialConfig.aetherAccessId ?: "",
+                aetherAccessSecret = initialConfig.aetherAccessSecret ?: "",
+                aetherAccessEmail = initialConfig.aetherAccessEmail ?: "",
+                aetherAccessToken = initialConfig.aetherAccessToken ?: "",
+                aetherGateway = initialConfig.aetherGateway ?: false,
                 aetherFragmentSize = initialConfig.aetherFragmentSize ?: "",
                 aetherFragmentDelay = initialConfig.aetherFragmentDelay ?: "",
                 aetherEch = initialConfig.aetherEch == true,

@@ -149,6 +149,76 @@ data class ProfileItem(
     var aetherRotate: Boolean? = null,
     /** Bundled ECH config fallback when the lookup is blocked; null means off. */
     var aetherBundledEch: Boolean? = null,
+    /** Additional connection method, the core's --bond; null means off. */
+    var aetherBond: Boolean? = null,
+    /** Additional connection method, the core's --endpoint-scoring; null means off. */
+    var aetherEndpointScoring: Boolean? = null,
+    /** Additional connection method, the core's --fallback-layers; null means off. */
+    var aetherFallbackLayers: Boolean? = null,
+    /** Additional connection method, the core's --mtu-detect; null means off. */
+    var aetherMtuDetect: Boolean? = null,
+    /** Additional connection method, the core's --loss-inspect; null means off. */
+    var aetherLossInspect: Boolean? = null,
+    /** Additional connection method, the core's --connection-migration; null means off. */
+    var aetherConnectionMigration: Boolean? = null,
+    /** Additional connection method, the core's --event-mode-h2-first; null means off. */
+    var aetherEventModeH2First: Boolean? = null,
+    /** Additional connection method, the core's --retry-discipline; null means off. */
+    var aetherRetryDiscipline: Boolean? = null,
+    /** Additional connection method, the core's --network-profile-memory; null means off. */
+    var aetherNetworkProfileMemory: Boolean? = null,
+    /** Additional connection method, the core's --shutdown-bootstrap; null means off. */
+    var aetherShutdownBootstrap: Boolean? = null,
+    /** Additional connection method, the core's --quic-initial-fragment; null means off. */
+    var aetherQuicInitialFragment: Boolean? = null,
+    /** Additional connection method, the core's --pq-first-message; null means off. */
+    var aetherPqFirstMessage: Boolean? = null,
+    /** Additional connection method, the core's --varied-prepackets; null means off. */
+    var aetherVariedPrepackets: Boolean? = null,
+    /** Additional connection method, the core's --sni-case-variation; null means off. */
+    var aetherSniCaseVariation: Boolean? = null,
+    /** Additional connection method, the core's --ttl-decoy; null means off. */
+    var aetherTtlDecoy: Boolean? = null,
+    /** Additional connection method, the core's --tls-record-version; null means off. */
+    var aetherTlsRecordVersion: Boolean? = null,
+    /** Additional connection method, the core's --browser-shaping; null means off. */
+    var aetherBrowserShaping: Boolean? = null,
+    /** Additional connection method, the core's --endpoint-diversity; null means off. */
+    var aetherEndpointDiversity: Boolean? = null,
+    /** Additional connection method, the core's --quic-v2-real; null means off. */
+    var aetherQuicV2Real: Boolean? = null,
+    /** Additional connection method, the core's --h1-masque; null means off. */
+    var aetherH1Masque: Boolean? = null,
+    /** Additional connection method, the core's --l4-connect; null means off. */
+    var aetherL4Connect: Boolean? = null,
+    /** Additional connection method, the core's --cover-sni-pool; null means off. */
+    var aetherCoverSniPool: Boolean? = null,
+    /** Additional connection method, the core's --turn-pool value; null means off. */
+    var aetherTurnPool: String? = null,
+    /** Additional connection method, the core's --nat64-path; null means off. */
+    var aetherNat64Path: Boolean? = null,
+    /** Additional connection method, the core's --encrypted-dns value; null means off. */
+    var aetherEncryptedDns: String? = null,
+    /** Additional connection method, the core's --worker-relay value; null means off. */
+    var aetherWorkerRelay: String? = null,
+    /** Additional connection method, the core's --opera-relay; null means off. */
+    var aetherOperaRelay: Boolean? = null,
+    /** Additional connection method, the core's --volunteer-mesh value; null means off. */
+    var aetherVolunteerMesh: String? = null,
+    /** Additional connection method, the core's --conjure; null means off. */
+    var aetherConjure: Boolean? = null,
+    /** Zero Trust team name, the core's --team value; null means off. */
+    var aetherTeam: String? = null,
+    /** Zero Trust Access service-token client ID, the core's --access-id value; null means off. */
+    var aetherAccessId: String? = null,
+    /** Zero Trust Access service-token client secret, the core's --access-secret value; null means off. */
+    var aetherAccessSecret: String? = null,
+    /** Zero Trust Access email, the core's --access-email value; null means off. */
+    var aetherAccessEmail: String? = null,
+    /** Zero Trust Access token, the core's --access-token value; null means off. */
+    var aetherAccessToken: String? = null,
+    /** Zero Trust gateway, the core's --gateway; null means off. */
+    var aetherGateway: Boolean? = null,
 
     /** Whether the MASQUE handshake hides its server name with Encrypted Client Hello; null means it does not. */
     var aetherEch: Boolean? = null,

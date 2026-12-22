@@ -503,6 +503,42 @@ object AetherCoreManager {
                 add(if (scan) "--no-quick-reconnect" else "--quick-reconnect")
             }
 
+            // Additional connection methods, each only when the profile turns it on; all default off.
+            if (profile.aetherBond == true) add("--bond")
+            if (profile.aetherEndpointScoring == true) add("--endpoint-scoring")
+            if (profile.aetherFallbackLayers == true) add("--fallback-layers")
+            if (profile.aetherMtuDetect == true) add("--mtu-detect")
+            if (profile.aetherLossInspect == true) add("--loss-inspect")
+            if (profile.aetherConnectionMigration == true) add("--connection-migration")
+            if (profile.aetherEventModeH2First == true) add("--event-mode-h2-first")
+            if (profile.aetherRetryDiscipline == true) add("--retry-discipline")
+            if (profile.aetherNetworkProfileMemory == true) add("--network-profile-memory")
+            if (profile.aetherShutdownBootstrap == true) add("--shutdown-bootstrap")
+            if (profile.aetherQuicInitialFragment == true) add("--quic-initial-fragment")
+            if (profile.aetherPqFirstMessage == true) add("--pq-first-message")
+            if (profile.aetherVariedPrepackets == true) add("--varied-prepackets")
+            if (profile.aetherSniCaseVariation == true) add("--sni-case-variation")
+            if (profile.aetherTtlDecoy == true) add("--ttl-decoy")
+            if (profile.aetherTlsRecordVersion == true) add("--tls-record-version")
+            if (profile.aetherBrowserShaping == true) add("--browser-shaping")
+            if (profile.aetherEndpointDiversity == true) add("--endpoint-diversity")
+            if (profile.aetherQuicV2Real == true) add("--quic-v2-real")
+            if (profile.aetherH1Masque == true) add("--h1-masque")
+            if (profile.aetherL4Connect == true) add("--l4-connect")
+            if (profile.aetherCoverSniPool == true) add("--cover-sni-pool")
+            settingValue(profile.aetherTurnPool)?.let { addAll(listOf("--turn-pool", it)) }
+            if (profile.aetherNat64Path == true) add("--nat64-path")
+            settingValue(profile.aetherEncryptedDns)?.takeIf { it in listOf("doq", "doh3", "doh-nosni") }?.let { addAll(listOf("--encrypted-dns", it)) }
+            settingValue(profile.aetherWorkerRelay)?.let { addAll(listOf("--worker-relay", it)) }
+            if (profile.aetherOperaRelay == true) add("--opera-relay")
+            settingValue(profile.aetherVolunteerMesh)?.let { addAll(listOf("--volunteer-mesh", it)) }
+            if (profile.aetherConjure == true) add("--conjure")
+            settingValue(profile.aetherTeam)?.let { addAll(listOf("--team", it)) }
+            settingValue(profile.aetherAccessId)?.let { addAll(listOf("--access-id", it)) }
+            settingValue(profile.aetherAccessSecret)?.let { addAll(listOf("--access-secret", it)) }
+            settingValue(profile.aetherAccessEmail)?.let { addAll(listOf("--access-email", it)) }
+            settingValue(profile.aetherAccessToken)?.let { addAll(listOf("--access-token", it)) }
+            if (profile.aetherGateway == true) add("--gateway")
             when (tor) {
                 AetherTor.OFF -> Unit
                 AetherTor.CHAIN -> add("--tor")

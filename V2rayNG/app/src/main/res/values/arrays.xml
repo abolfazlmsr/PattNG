@@ -273,6 +273,18 @@
         <item>h3</item>
         <item>h2</item>
     </string-array>
+    <string-array name="aether_encrypted_dns_entries" translatable="false">
+        <item>Off</item>
+        <item>DoQ</item>
+        <item>DoH3</item>
+        <item>DoH without SNI</item>
+    </string-array>
+    <string-array name="aether_encrypted_dns_values" translatable="false">
+        <item>off</item>
+        <item>doq</item>
+        <item>doh3</item>
+        <item>doh-nosni</item>
+    </string-array>
     <string-array name="aether_opener_values" translatable="false">
         <item>auto</item>
         <item>stun</item>
