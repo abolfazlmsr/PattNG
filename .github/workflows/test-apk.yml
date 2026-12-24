@@ -185,20 +185,20 @@ jobs:
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
         chmod 755 gradlew
         ./gradlew :app:testPattestDebugUnitTest -PNDK_VERSION="$NDK_VERSION" -PABI_FILTERS="arm64-v8a"
-        ./gradlew assemblePattestDebug -PNDK_VERSION="$NDK_VERSION" -PABI_FILTERS="arm64-v8a"
+        ./gradlew assemblePattestRelease -PNDK_VERSION="$NDK_VERSION" -PABI_FILTERS="arm64-v8a"
 
     - name: Upload Test APK
       uses: actions/upload-artifact@v4
       with:
         name: pattng-test-arm64
-        path: V2rayNG/app/build/outputs/apk/pattest/debug/*.apk
+        path: V2rayNG/app/build/outputs/apk/pattest/release/*.apk
 
     - name: Check the native libraries in the APKs
       run: |
         # Looked into as ZIP files: every ABI the Aether core is built for has to carry the core, its
         # Psiphon client and its pluggable transport, and each APK's native files are listed for the record.
         status=0
-        for apk in ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/pattest/debug/*.apk; do
+        for apk in ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/pattest/release/*.apk; do
           entries=$(unzip -Z1 "$apk" | grep '^lib/' || true)
           echo "$(basename "$apk"):"
           echo "$entries" | sed 's/^/  /'
